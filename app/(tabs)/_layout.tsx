@@ -1,35 +1,56 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Image, StyleSheet, Text, View } from 'react-native'
+import React from 'react'
+import { Tabs } from 'expo-router'
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+const _layout = () => {
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
+    <Tabs>
+      <Tabs.Screen 
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title:"Home",
+          headerShown:false,
+          headerTintColor:'#ffffff',
+          tabBarIcon:({focused})=>(
+            <Image source={require('@/assets/images/home.png')}/>
+          )
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="aboutme"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'About Me',
+          headerShown: false,
+          tabBarIcon:({focused})=>(
+            <Image source={require('@/assets/images/about.png')}/>
+          )
+        }}
+      />
+      <Tabs.Screen 
+        name="education"
+        options={{
+          title:"Education",
+          headerShown:false,
+          tabBarIcon:({focused})=>(
+            <Image source={require('@/assets/images/edu.png')}/>
+          )
+          
+        }}
+      />
+      <Tabs.Screen 
+        name="contact"
+        options={{
+          title:"Contact",
+          headerShown:false,
+          tabBarIcon:({focused})=>(
+            <Image source={require('@/assets/images/contact.png')}/>
+          )
         }}
       />
     </Tabs>
-  );
+  )
 }
+
+export default _layout
+
+const styles = StyleSheet.create({})
