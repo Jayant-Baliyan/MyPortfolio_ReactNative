@@ -132,8 +132,3 @@ Includes (used for app icon / tabs / profile / social icons), e.g.:
 ├── package.json
 └── tsconfig.json
 ```
-
----
-
-## License
-No license specified yet. Add a `LICENSE` file if you want to make it open-source.
