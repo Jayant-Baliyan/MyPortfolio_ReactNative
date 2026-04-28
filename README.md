@@ -1,50 +1,139 @@
-# Welcome to your Expo app 👋
+# MyPortfolio (React Native)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A personal **portfolio mobile app** built with **React Native + Expo** using **Expo Router** (file-based routing).  
+It showcases my profile, an “About Me” section, education details, and a contact page with social links + a simple contact form.
 
-## Get started
+- **Author:** Jayant Baliyan  
+- **Framework:** Expo (React Native)  
+- **Routing:** `expo-router` (Tabs + Stack)
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## Features
 
-2. Start the app
+- **Tab navigation** with 4 screens:
+  - **Home**: Intro + profile image
+  - **About Me**: Short bio + hobbies list
+  - **Education**: Table-like list of academic milestones
+  - **Contact**: Contact form + quick links to LinkedIn/GitHub/Instagram
+- Uses **SafeAreaView** for proper layout on devices
+- Uses **Expo Linking** to open social profiles
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+## Tech Stack
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- **React Native**
+- **Expo**
+- **TypeScript**
+- **Expo Router**
+- Expo libraries like:
+  - `expo-linking`
+  - `expo-image`
+  - `expo-splash-screen`
+  - `expo-vector-icons` (installed)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## Screens / Routes
 
-When you're ready, run:
+This project uses Expo Router with a Stack wrapping a Tabs navigator.
 
+### Root stack
+- `app/_layout.tsx`  
+  Loads the `(tabs)` navigator (header hidden)
+
+### Tabs
+Defined in `app/(tabs)/_layout.tsx`:
+
+| Tab | Route file | Title |
+|-----|------------|-------|
+| Home | `app/(tabs)/index.tsx` | Home |
+| About | `app/(tabs)/aboutme.tsx` | About Me |
+| Education | `app/(tabs)/education.tsx` | Education |
+| Contact | `app/(tabs)/contact.tsx` | Contact |
+
+---
+
+## Getting Started
+
+### 1) Install dependencies
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2) Start the project
+```bash
+npx expo start
+```
 
-## Learn more
+You can run it on:
+- Expo Go (quick testing)
+- Android Emulator
+- iOS Simulator (macOS)
+- Web (Expo web)
 
-To learn more about developing your project with Expo, look at the following resources:
+Useful scripts (from `package.json`):
+```bash
+npm run start
+npm run android
+npm run ios
+npm run web
+npm run lint
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+---
 
-## Join the community
+## Assets
 
-Join our community of developers creating universal apps.
+App icon and images are in:
+- `assets/images/`
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Includes (used for app icon / tabs / profile / social icons), e.g.:
+- `AppLogo.png`
+- `home.png`, `about.png`, `edu.png`, `contact.png`
+- `personpic.png`
+- `linkedin.png`, `github.png`, `insta.png`
+
+---
+
+## Notes (current behavior)
+
+- The **Contact form** validates empty fields and shows an alert with submitted values (local-only).  
+  It does not send data to a backend yet.
+- Social buttons open:
+  - LinkedIn: `https://www.linkedin.com/in/jayant-baliyan/`
+  - GitHub: `https://github.com/Jayant-Baliyan`
+  - Instagram: `https://www.instagram.com/_jayantbaliyan/`
+
+---
+
+## Project Structure
+
+```text
+.
+├── app/
+│   ├── _layout.tsx
+│   ├── modal.tsx
+│   └── (tabs)/
+│       ├── _layout.tsx
+│       ├── index.tsx
+│       ├── aboutme.tsx
+│       ├── education.tsx
+│       └── contact.tsx
+├── assets/
+│   └── images/
+├── components/
+├── constants/
+│   └── theme.ts
+├── hooks/
+├── scripts/
+├── app.json
+├── package.json
+└── tsconfig.json
+```
+
+---
+
+## License
+No license specified yet. Add a `LICENSE` file if you want to make it open-source.
